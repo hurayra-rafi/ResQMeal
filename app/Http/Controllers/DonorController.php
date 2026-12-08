@@ -93,10 +93,24 @@ class DonorController extends Controller
             return response()->json(['success' => false, 'message' => 'Incorrect password.']);
         }
 
+        $donorData = $donor->only([
+            'id',
+            'first_name',
+            'last_name',
+            'email',
+            'phone',
+            'organisation',
+            'city',
+            'donor_type',
+        ]);
+
+        $request->session()->regenerate();
+        $request->session()->put('donor', $donorData);
+
         return response()->json([
             'success' => true,
             'message' => 'Login successful',
-            'donor' => $donor
+            'donor' => $donorData
         ]);
     }
 
